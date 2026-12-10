@@ -1,0 +1,1342 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     59623,       1332]
+NotebookOptionsPosition[     58764,       1309]
+NotebookOutlinePosition[     59219,       1326]
+CellTagsIndexPosition[     59176,       1323]
+WindowTitle->Figure 1 - Wolf and moose populations
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Figure 1. Wolf and moose populations on Isle Royale", "Title",ExpressionUUID->"cf2f1a02-0857-434b-b1bc-b4e66eb5530d"],
+
+Cell["", "Text",
+ CellChangeTimes->{
+  4.0058612318113155`*^9},ExpressionUUID->"6e0cc6b9-b05d-e142-a579-\
+82f17a8b59cc"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Module", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"folder", " ", "=", " ", 
+      RowBox[{"NotebookDirectory", "[", "]"}]}], ",", " ", "figure", ",", " ",
+      "temporary", ",", " ", "target", ",", " ", "saved", ",", "\n", "    ", 
+     RowBox[{"index", " ", "=", " ", "0"}], ",", " ", "exportName"}], "}"}], ",",
+    "\n", "\n", "  ", 
+   RowBox[{
+    RowBox[{"figure", " ", "=", " ", 
+     RowBox[{"Module", "[", "\n", "  ", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+        "csvPath", ",", " ", "records", ",", " ", "years", ",", " ", "counts",
+          ",", "\n", "   ", "segments", ",", " ", 
+         RowBox[{"yearTicks", " ", "=", " ", 
+          RowBox[{"{", 
+           RowBox[{
+           "1980", ",", " ", "1990", ",", " ", "2000", ",", " ", "2010", ",", 
+            " ", "2020", ",", " ", "2026"}], "}"}]}], ",", "\n", "   ", 
+         RowBox[{"width", " ", "=", " ", "576"}], ",", " ", 
+         RowBox[{"height", " ", "=", " ", "464"}], ",", " ", 
+         RowBox[{"left", " ", "=", " ", "70"}], ",", " ", 
+         RowBox[{"right", " ", "=", " ", "553"}], ",", "\n", "   ", 
+         RowBox[{"ink", " ", "=", " ", 
+          RowBox[{"RGBColor", "[", 
+           RowBox[{".10", ",", " ", ".15", ",", " ", ".19"}], "]"}]}], ",", 
+         " ", 
+         RowBox[{"secondary", " ", "=", " ", 
+          RowBox[{"RGBColor", "[", 
+           RowBox[{".30", ",", " ", ".35", ",", " ", ".39"}], "]"}]}], ",", 
+         "\n", "   ", 
+         RowBox[{"grid", " ", "=", " ", 
+          RowBox[{"RGBColor", "[", 
+           RowBox[{".88", ",", " ", ".90", ",", " ", ".92"}], "]"}]}], ",", 
+         " ", 
+         RowBox[{"axis", " ", "=", " ", 
+          RowBox[{"RGBColor", "[", 
+           RowBox[{".63", ",", " ", ".67", ",", " ", ".71"}], "]"}]}], ",", 
+         "\n", "   ", 
+         RowBox[{"wolfColor", " ", "=", " ", 
+          RowBox[{"RGBColor", "[", 
+           RowBox[{".12", ",", " ", ".34", ",", " ", ".48"}], "]"}]}], ",", 
+         " ", 
+         RowBox[{"mooseColor", " ", "=", " ", 
+          RowBox[{"RGBColor", "[", 
+           RowBox[{".59", ",", " ", ".27", ",", " ", ".15"}], "]"}]}], ",", 
+         "\n", "   ", "xPosition", ",", " ", "plotText", ",", " ", "panel"}], 
+        "}"}], ",", "\n", "\n", "  ", 
+       RowBox[{
+        RowBox[{"csvPath", " ", "=", " ", 
+         RowBox[{"FileNameJoin", "[", 
+          RowBox[{"{", 
+           RowBox[{"folder", ",", " ", "\"\<wolf_moose_annual.csv\>\""}], 
+           "}"}], "]"}]}], ";", "\n", "  ", 
+        RowBox[{"records", " ", "=", " ", 
+         RowBox[{"Import", "[", 
+          RowBox[{"csvPath", ",", " ", "\"\<CSV\>\"", ",", " ", 
+           RowBox[{"\"\<EmptyField\>\"", " ", "->", " ", "\"\<\>\""}]}], 
+          "]"}]}], ";", "\n", "  ", 
+        RowBox[{"If", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"!", 
+            RowBox[{"ListQ", "[", "records", "]"}]}], " ", "||", " ", 
+           RowBox[{
+            RowBox[{"Length", "[", "records", "]"}], " ", "<", " ", "2"}], 
+           " ", "||", "\n", "     ", 
+           RowBox[{
+            RowBox[{"Take", "[", 
+             RowBox[{
+              RowBox[{"First", "[", "records", "]"}], ",", " ", "3"}], "]"}], 
+            " ", "=!=", " ", 
+            RowBox[{"{", 
+             
+             RowBox[{"\"\<year\>\"", ",", " ", "\"\<wolf_count\>\"", ",", 
+              " ", "\"\<moose_count\>\""}], "}"}]}]}], ",", "\n", "    ", 
+          RowBox[{"Return", "[", 
+           RowBox[{"Failure", "[", 
+            RowBox[{"\"\<InvalidCSV\>\"", ",", " ", 
+             RowBox[{"<|", 
+              
+              RowBox[{"\"\<MessageTemplate\>\"", " ", "->", "\n", 
+               "      ", "\"\<Expected year, wolf_count and moose_count in \
+wolf_moose_annual.csv.\>\""}], "|>"}]}], "]"}], "]"}]}], "\n", "  ", "]"}], ";",
+         "\n", "\n", "  ", 
+        RowBox[{"years", " ", "=", " ", 
+         RowBox[{
+          RowBox[{"Rest", "[", "records", "]"}], "[", 
+          RowBox[{"[", 
+           RowBox[{"All", ",", " ", "1"}], "]"}], "]"}]}], ";", "\n", "  ", 
+        RowBox[{"counts", " ", "=", " ", 
+         RowBox[{"Transpose", "[", 
+          RowBox[{
+           RowBox[{"Rest", "[", "records", "]"}], "[", 
+           RowBox[{"[", 
+            RowBox[{"All", ",", " ", 
+             RowBox[{"2", " ", ";;", " ", "3"}]}], "]"}], "]"}], "]"}]}], ";",
+         "\n", "  ", 
+        RowBox[{"If", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"years", " ", "=!=", " ", 
+            RowBox[{"Range", "[", 
+             RowBox[{"1980", ",", " ", "2026"}], "]"}]}], " ", "||", "\n", 
+           "     ", 
+           RowBox[{"!", 
+            RowBox[{"AllTrue", "[", 
+             RowBox[{"counts", ",", " ", 
+              RowBox[{"Function", "[", 
+               RowBox[{"series", ",", "\n", "       ", 
+                RowBox[{
+                 RowBox[{"AllTrue", "[", 
+                  RowBox[{"series", ",", " ", 
+                   RowBox[{
+                    RowBox[{
+                    RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{"IntegerQ", "[", "#", "]"}], " ", "&&", " ", 
+                    RowBox[{"#", " ", ">=", " ", "0"}]}], ")"}], " ", "||", 
+                    " ", 
+                    RowBox[{"MissingQ", "[", "#", "]"}]}], " ", "&"}]}], 
+                  "]"}], " ", "&&", "\n", "       ", 
+                 RowBox[{
+                  RowBox[{"Pick", "[", 
+                   RowBox[{"years", ",", " ", 
+                    RowBox[{"MissingQ", " ", "/@", " ", "series"}], ",", " ", 
+                    "True"}], "]"}], " ", "===", " ", 
+                  RowBox[{"{", 
+                   RowBox[{"2021", ",", " ", "2025"}], "}"}]}]}]}], "]"}]}], 
+             "]"}]}]}], ",", "\n", "    ", 
+          RowBox[{"Return", "[", 
+           RowBox[{"Failure", "[", 
+            RowBox[{"\"\<UnexpectedData\>\"", ",", " ", 
+             RowBox[{"<|", 
+              
+              RowBox[{"\"\<MessageTemplate\>\"", " ", "->", "\n", 
+               "      ", "\"\<Expected 1980-2026 counts with blank estimates \
+in 2021 and 2025.\>\""}], "|>"}]}], "]"}], "]"}]}], "\n", "  ", "]"}], ";", 
+        "\n", "\n", "\n", "  ", 
+        RowBox[{
+         RowBox[{"segments", "[", "series_", "]"}], " ", ":=", " ", 
+         RowBox[{"Select", "[", "\n", "    ", 
+          RowBox[{
+           RowBox[{"SplitBy", "[", 
+            RowBox[{
+             RowBox[{"Transpose", "[", 
+              RowBox[{"{", 
+               RowBox[{"years", ",", " ", "series"}], "}"}], "]"}], ",", " ", 
+             RowBox[{
+              RowBox[{"IntegerQ", "[", 
+               RowBox[{"Last", "[", "#", "]"}], "]"}], " ", "&"}]}], "]"}], ",",
+            "\n", "    ", 
+           RowBox[{
+            RowBox[{"IntegerQ", "[", 
+             RowBox[{"Last", "[", 
+              RowBox[{"First", "[", "#", "]"}], "]"}], "]"}], " ", "&"}]}], 
+          "\n", "  ", "]"}]}], ";", "\n", "\n", "  ", 
+        RowBox[{
+         RowBox[{"xPosition", "[", "year_", "]"}], " ", ":=", " ", 
+         RowBox[{"Rescale", "[", 
+          RowBox[{"year", ",", " ", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"First", "[", "years", "]"}], ",", " ", 
+             RowBox[{"Last", "[", "years", "]"}]}], "}"}], ",", " ", 
+           RowBox[{"{", 
+            RowBox[{"left", ",", " ", "right"}], "}"}]}], "]"}]}], ";", "\n", 
+        "  ", 
+        RowBox[{
+         RowBox[{"plotText", "[", 
+          RowBox[{
+          "label_", ",", " ", "position_", ",", " ", "alignment_", ",", " ", 
+           "size_", ",", " ", "color_", ",", " ", 
+           RowBox[{"weight_", " ", ":", " ", "Plain"}]}], "]"}], " ", ":=", 
+         "\n", "    ", 
+         RowBox[{"Text", "[", 
+          RowBox[{
+           RowBox[{"Style", "[", 
+            RowBox[{
+            "label", ",", " ", "size", ",", " ", "color", ",", " ", "weight", 
+             ",", " ", 
+             RowBox[{"FontFamily", " ", "->", " ", "\"\<Arial\>\""}]}], "]"}],
+            ",", " ", "position", ",", " ", "alignment"}], "]"}]}], ";", "\n",
+         "\n", "  ", 
+        RowBox[{
+         RowBox[{"panel", "[", 
+          RowBox[{
+          "letter_", ",", " ", "species_", ",", " ", "series_", ",", " ", 
+           "color_", ",", " ", "lower_", ",", " ", "upper_", ",", " ", 
+           "yTicks_"}], "]"}], " ", ":=", " ", 
+         RowBox[{"Module", "[", "\n", "    ", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"yPosition", ",", " ", "paths", ",", " ", 
+             RowBox[{"axisTop", " ", "=", " ", 
+              RowBox[{"Last", "[", "yTicks", "]"}]}]}], "}"}], ",", "\n", 
+           "    ", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"yPosition", "[", "count_", "]"}], " ", ":=", " ", 
+             RowBox[{"Rescale", "[", 
+              RowBox[{"count", ",", " ", 
+               RowBox[{"{", 
+                RowBox[{"0", ",", " ", "axisTop"}], "}"}], ",", " ", 
+               RowBox[{"{", 
+                RowBox[{"lower", ",", " ", "upper"}], "}"}]}], "]"}]}], ";", 
+            "\n", "    ", 
+            RowBox[{"paths", " ", "=", " ", 
+             RowBox[{
+              RowBox[{"Function", "[", 
+               RowBox[{"segment", ",", " ", 
+                RowBox[{"(", 
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"xPosition", "[", 
+                    RowBox[{"#", "[", 
+                    RowBox[{"[", "1", "]"}], "]"}], "]"}], ",", " ", 
+                    RowBox[{"yPosition", "[", 
+                    RowBox[{"#", "[", 
+                    RowBox[{"[", "2", "]"}], "]"}], "]"}]}], "}"}], " ", 
+                   "&"}], " ", "/@", " ", "segment"}], ")"}]}], "]"}], "\n", 
+              "      ", "/@", " ", 
+              RowBox[{"segments", "[", "series", "]"}]}]}], ";", "\n", "    ", 
+            RowBox[{"{", "\n", "      ", 
+             RowBox[{
+              RowBox[{"plotText", "[", 
+               RowBox[{"letter", ",", " ", 
+                RowBox[{"{", 
+                 RowBox[{"left", ",", " ", 
+                  RowBox[{"upper", " ", "+", " ", "15"}]}], "}"}], ",", " ", 
+                RowBox[{"{", 
+                 RowBox[{
+                  RowBox[{"-", "1"}], ",", " ", "0"}], "}"}], ",", " ", "11", 
+                ",", " ", "secondary", ",", " ", "Bold"}], "]"}], ",", "\n", 
+              "      ", 
+              RowBox[{"plotText", "[", 
+               RowBox[{"species", ",", " ", 
+                RowBox[{"{", 
+                 RowBox[{
+                  RowBox[{"left", " ", "+", " ", "19"}], ",", " ", 
+                  RowBox[{"upper", " ", "+", " ", "15"}]}], "}"}], ",", " ", 
+                RowBox[{"{", 
+                 RowBox[{
+                  RowBox[{"-", "1"}], ",", " ", "0"}], "}"}], ",", " ", "14", 
+                ",", " ", "ink", ",", " ", "Bold"}], "]"}], ",", "\n", 
+              "      ", 
+              RowBox[{"{", 
+               RowBox[{"grid", ",", " ", 
+                RowBox[{"AbsoluteThickness", "[", ".55", "]"}], ",", "\n", 
+                "        ", 
+                RowBox[{"(", 
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{"Line", "[", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{"left", ",", " ", 
+                    RowBox[{"yPosition", "[", "#", "]"}]}], "}"}], ",", " ", 
+                    RowBox[{"{", 
+                    RowBox[{"right", ",", " ", 
+                    RowBox[{"yPosition", "[", "#", "]"}]}], "}"}]}], "}"}], 
+                    "]"}], " ", "&"}], " ", "/@", " ", "yTicks"}], ")"}], ",",
+                 "\n", "        ", 
+                RowBox[{"(", 
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{"Line", "[", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"xPosition", "[", "#", "]"}], ",", " ", "lower"}],
+                     "}"}], ",", " ", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"xPosition", "[", "#", "]"}], ",", " ", "upper"}],
+                     "}"}]}], "}"}], "]"}], " ", "&"}], " ", "/@", " ", 
+                  "yearTicks"}], ")"}]}], "}"}], ",", "\n", "      ", 
+              RowBox[{"{", 
+               RowBox[{"axis", ",", " ", 
+                RowBox[{"AbsoluteThickness", "[", ".8", "]"}], ",", " ", 
+                RowBox[{"Line", "[", 
+                 RowBox[{"{", 
+                  RowBox[{
+                   RowBox[{"{", 
+                    RowBox[{"left", ",", " ", "upper"}], "}"}], ",", " ", 
+                   RowBox[{"{", 
+                    RowBox[{"left", ",", " ", "lower"}], "}"}], ",", " ", 
+                   RowBox[{"{", 
+                    RowBox[{"right", ",", " ", "lower"}], "}"}]}], "}"}], 
+                 "]"}]}], "}"}], ",", "\n", "      ", 
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 RowBox[{"plotText", "[", 
+                  RowBox[{
+                   RowBox[{"NumberForm", "[", 
+                    RowBox[{"#", ",", " ", 
+                    RowBox[{"DigitBlock", " ", "->", " ", "3"}]}], "]"}], ",",
+                    " ", 
+                   RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"left", " ", "-", " ", "8"}], ",", " ", 
+                    RowBox[{"yPosition", "[", "#", "]"}]}], "}"}], ",", " ", 
+                   RowBox[{"{", 
+                    RowBox[{"1", ",", " ", "0"}], "}"}], ",", "\n", 
+                   "        ", "10", ",", " ", "secondary"}], "]"}], " ", 
+                 "&"}], " ", "/@", " ", "yTicks"}], ")"}], ",", "\n", 
+              "      ", 
+              RowBox[{"{", 
+               RowBox[{"color", ",", " ", 
+                RowBox[{"AbsoluteThickness", "[", "1.45", "]"}], ",", " ", 
+                RowBox[{"Line", " ", "/@", " ", 
+                 RowBox[{"Select", "[", 
+                  RowBox[{"paths", ",", " ", 
+                   RowBox[{
+                    RowBox[{
+                    RowBox[{"Length", "[", "#", "]"}], " ", ">", " ", "1"}], 
+                    " ", "&"}]}], "]"}]}], ",", "\n", "        ", 
+                RowBox[{"AbsolutePointSize", "[", "3.4", "]"}], ",", " ", 
+                RowBox[{"Point", "[", 
+                 RowBox[{"Join", " ", "@@", " ", "paths"}], "]"}]}], "}"}]}], 
+             "\n", "    ", "}"}]}]}], "\n", "  ", "]"}]}], ";", "\n", "\n", 
+        "  ", 
+        RowBox[{"Graphics", "[", "\n", "    ", 
+         RowBox[{
+          RowBox[{"{", "\n", "      ", 
+           RowBox[{
+            RowBox[{"plotText", "[", 
+             
+             RowBox[{"\"\<Wolf and moose populations on Isle Royale\>\"", ",",
+               " ", 
+              RowBox[{"{", 
+               RowBox[{"left", ",", " ", "443"}], "}"}], ",", " ", 
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"-", "1"}], ",", " ", "0"}], "}"}], ",", " ", "20", ",",
+               " ", "ink", ",", " ", "Bold"}], "]"}], ",", "\n", "      ", 
+            RowBox[{"plotText", "[", 
+             
+             RowBox[{"\"\<Annual population estimates, 1980\[Dash]2026\>\"", ",",
+               " ", 
+              RowBox[{"{", 
+               RowBox[{"left", ",", " ", "421"}], "}"}], ",", " ", 
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"-", "1"}], ",", " ", "0"}], "}"}], ",", " ", "12", ",",
+               " ", "secondary"}], "]"}], ",", "\n", "      ", 
+            RowBox[{"panel", "[", 
+             RowBox[{"\"\<A\>\"", ",", " ", "\"\<Wolves\>\"", ",", " ", 
+              RowBox[{"counts", "[", 
+               RowBox[{"[", "1", "]"}], "]"}], ",", " ", "wolfColor", ",", 
+              " ", "262", ",", " ", "384", ",", " ", 
+              RowBox[{"Range", "[", 
+               RowBox[{"0", ",", " ", "50", ",", " ", "10"}], "]"}]}], "]"}], 
+            ",", "\n", "      ", 
+            RowBox[{"panel", "[", 
+             RowBox[{"\"\<B\>\"", ",", " ", "\"\<Moose\>\"", ",", " ", 
+              RowBox[{"counts", "[", 
+               RowBox[{"[", "2", "]"}], "]"}], ",", " ", "mooseColor", ",", 
+              " ", "86", ",", " ", "208", ",", " ", 
+              RowBox[{"Range", "[", 
+               RowBox[{"0", ",", " ", "2500", ",", " ", "500"}], "]"}]}], 
+             "]"}], ",", "\n", "      ", 
+            RowBox[{"Inset", "[", 
+             RowBox[{
+              RowBox[{"Rotate", "[", 
+               RowBox[{
+                RowBox[{"Style", "[", 
+                 
+                 RowBox[{"\"\<Population (individuals)\>\"", ",", " ", "11", ",",
+                   " ", "ink", ",", " ", 
+                  RowBox[{"FontFamily", " ", "->", " ", "\"\<Arial\>\""}]}], 
+                 "]"}], ",", " ", 
+                RowBox[{"Pi", "/", "2"}]}], "]"}], ",", "\n", "        ", 
+              RowBox[{"{", 
+               RowBox[{"15", ",", " ", "235"}], "}"}]}], "]"}], ",", "\n", 
+            "      ", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"plotText", "[", 
+                RowBox[{"#", ",", " ", 
+                 RowBox[{"{", 
+                  RowBox[{
+                   RowBox[{"xPosition", "[", "#", "]"}], ",", " ", "71"}], 
+                  "}"}], ",", " ", 
+                 RowBox[{"{", 
+                  RowBox[{"0", ",", " ", "0"}], "}"}], ",", " ", "10", ",", 
+                 " ", "secondary"}], "]"}], " ", "&"}], " ", "/@", " ", 
+              "yearTicks"}], ")"}], ",", "\n", "      ", 
+            RowBox[{"plotText", "[", 
+             RowBox[{"\"\<Year\>\"", ",", " ", 
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{
+                 RowBox[{"(", 
+                  RowBox[{"left", " ", "+", " ", "right"}], ")"}], "/", "2"}],
+                 ",", " ", "53"}], "}"}], ",", " ", 
+              RowBox[{"{", 
+               RowBox[{"0", ",", " ", "0"}], "}"}], ",", " ", "11", ",", " ", 
+              "ink"}], "]"}], ",", "\n", "      ", 
+            RowBox[{"plotText", "[", 
+             
+             RowBox[{"\"\<Estimates are missing for 2021 and 2025. Both lines \
+break at these years.\>\"", ",", "\n", "        ", 
+              RowBox[{"{", 
+               RowBox[{"left", ",", " ", "14"}], "}"}], ",", " ", 
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"-", "1"}], ",", " ", "0"}], "}"}], ",", " ", "10", ",",
+               " ", "secondary"}], "]"}]}], "\n", "    ", "}"}], ",", "\n", 
+          "    ", 
+          RowBox[{"PlotRange", " ", "->", " ", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{"0", ",", " ", "width"}], "}"}], ",", " ", 
+             RowBox[{"{", 
+              RowBox[{"0", ",", " ", "height"}], "}"}]}], "}"}]}], ",", "\n", 
+          "    ", 
+          RowBox[{"PlotRangePadding", " ", "->", " ", "None"}], ",", " ", 
+          RowBox[{"ImagePadding", " ", "->", " ", "0"}], ",", " ", 
+          RowBox[{"Background", " ", "->", " ", "White"}], ",", "\n", "    ", 
+          RowBox[{"ImageSize", " ", "->", " ", 
+           RowBox[{"{", 
+            RowBox[{"width", ",", " ", "height"}], "}"}]}]}], "\n", "  ", 
+         "]"}]}]}], "\n", "]"}]}], ";", "\n", "  ", 
+    RowBox[{"If", "[", 
+     RowBox[{
+      RowBox[{"FailureQ", "[", "figure", "]"}], ",", " ", 
+      RowBox[{"Return", "[", "figure", "]"}]}], "]"}], ";", "\n", "\n", "  ", 
+    RowBox[{
+     RowBox[{"exportName", "[", "n_", "]"}], " ", ":=", " ", 
+     RowBox[{"If", "[", 
+      RowBox[{
+       RowBox[{"n", " ", "==", " ", "0"}], ",", " ", "\"\<Figure_1.png\>\"", ",",
+        " ", 
+       RowBox[{"\"\<Figure_1_\>\"", " ", "<>", " ", 
+        RowBox[{"ToString", "[", "n", "]"}], " ", "<>", 
+        " ", "\"\<.png\>\""}]}], "]"}]}], ";", "\n", "  ", 
+    RowBox[{"temporary", " ", "=", " ", 
+     RowBox[{"FileNameJoin", "[", 
+      RowBox[{"{", 
+       RowBox[{"folder", ",", " ", 
+        RowBox[{"\"\<.\>\"", " ", "<>", " ", 
+         RowBox[{"CreateUUID", "[", "\"\<figure1-\>\"", "]"}], " ", "<>", 
+         " ", "\"\<.png\>\""}]}], "}"}], "]"}]}], ";", "\n", "  ", 
+    RowBox[{"If", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Export", "[", 
+        RowBox[{
+        "temporary", ",", " ", "figure", ",", " ", "\"\<PNG\>\"", ",", " ", 
+         RowBox[{"ImageResolution", " ", "->", " ", "300"}]}], "]"}], " ", "===",
+        " ", "$Failed"}], ",", "\n", "    ", 
+      RowBox[{
+       RowBox[{"If", "[", 
+        RowBox[{
+         RowBox[{"FileExistsQ", "[", "temporary", "]"}], ",", " ", 
+         RowBox[{"DeleteFile", "[", "temporary", "]"}]}], "]"}], ";", "\n", 
+       "    ", 
+       RowBox[{"Return", "[", 
+        RowBox[{"Failure", "[", 
+         RowBox[{"\"\<ExportFailed\>\"", ",", " ", 
+          RowBox[{"<|", 
+           
+           RowBox[{"\"\<MessageTemplate\>\"", " ", "->", 
+            " ", "\"\<The figure could not be exported.\>\""}], "|>"}]}], 
+         "]"}], "]"}]}]}], "\n", "  ", "]"}], ";", "\n", "\n", "  ", 
+    RowBox[{"While", "[", 
+     RowBox[{"True", ",", "\n", "    ", 
+      RowBox[{
+       RowBox[{"target", " ", "=", " ", 
+        RowBox[{"FileNameJoin", "[", 
+         RowBox[{"{", 
+          RowBox[{"folder", ",", " ", 
+           RowBox[{"exportName", "[", "index", "]"}]}], "}"}], "]"}]}], ";", 
+       "\n", "    ", 
+       RowBox[{"If", "[", 
+        RowBox[{
+         RowBox[{"!", 
+          RowBox[{"FileExistsQ", "[", "target", "]"}]}], ",", "\n", "      ", 
+         RowBox[{
+          RowBox[{"saved", " ", "=", " ", 
+           RowBox[{"Quiet", "[", 
+            RowBox[{"RenameFile", "[", 
+             RowBox[{"temporary", ",", " ", "target", ",", " ", 
+              RowBox[{"OverwriteTarget", " ", "->", " ", "False"}]}], "]"}], 
+            "]"}]}], ";", "\n", "      ", 
+          RowBox[{"If", "[", 
+           RowBox[{
+            RowBox[{"StringQ", "[", "saved", "]"}], ",", " ", 
+            RowBox[{"Break", "[", "]"}]}], "]"}], ";", "\n", "      ", 
+          RowBox[{"If", "[", 
+           RowBox[{
+            RowBox[{"!", 
+             RowBox[{"FileExistsQ", "[", "target", "]"}]}], ",", "\n", 
+            "        ", 
+            RowBox[{
+             RowBox[{"DeleteFile", "[", "temporary", "]"}], ";", "\n", 
+             "        ", 
+             RowBox[{"Return", "[", 
+              RowBox[{"Failure", "[", 
+               RowBox[{"\"\<SaveFailed\>\"", ",", " ", 
+                RowBox[{"<|", 
+                 
+                 RowBox[{"\"\<MessageTemplate\>\"", " ", "->", 
+                  " ", "\"\<The PNG could not be saved in the notebook \
+folder.\>\""}], "|>"}]}], "]"}], "]"}]}]}], "\n", "      ", "]"}]}]}], "\n", 
+        "    ", "]"}], ";", "\n", "    ", 
+       RowBox[{"index", "++"}]}]}], "\n", "  ", "]"}], ";", "\n", "\n", "  ", 
+    RowBox[{"Column", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"figure", ",", " ", 
+        RowBox[{"Style", "[", 
+         RowBox[{
+          RowBox[{"\"\<Saved \>\"", " ", "<>", " ", 
+           RowBox[{"FileNameTake", "[", "saved", "]"}]}], ",", " ", "11"}], 
+         "]"}]}], "}"}], ",", " ", 
+      RowBox[{"Spacings", " ", "->", " ", "1"}]}], "]"}]}]}], "\n", 
+  "]"}]], "Input",
+ CellChangeTimes->{{4.005861227205942*^9, 4.005861272513735*^9}, {
+  4.005861359169525*^9, 4.005861359770193*^9}},
+ CellLabel->"In[3]:=",ExpressionUUID->"74e7c657-7fe0-ee4f-abb0-f06da3a064a8"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "Export", "unsmeta", 
+   "\"Some or all of the supplied metadata are not supported by the \
+\\!\\(\\*RowBox[{\\\"\\\\\\\"PNG\\\\\\\"\\\"}]\\) format and will not be \
+stored in the file.\"", 2, 3, 3, 21698790714497000696, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{4.0058611763488617`*^9, 4.0058613021797676`*^9, 
+  4.005861365930399*^9},
+ CellLabel->
+  "During evaluation of \
+In[3]:=",ExpressionUUID->"922992df-911a-0d48-aa5a-a9567fc946cc"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     GraphicsBox[{InsetBox[
+        StyleBox["\<\"Wolf and moose populations on Isle Royale\"\>",
+         StripOnInput->False,
+         LineColor->RGBColor[0.1, 0.15, 0.19],
+         FrontFaceColor->RGBColor[0.1, 0.15, 0.19],
+         BackFaceColor->RGBColor[0.1, 0.15, 0.19],
+         GraphicsColor->RGBColor[0.1, 0.15, 0.19],
+         FontFamily->"Arial",
+         FontSize->20,
+         FontWeight->Bold,
+         FontColor->RGBColor[0.1, 0.15, 0.19]], {70, 443}, NCache[
+        ImageScaled[{0, Rational[1, 2]}], ImageScaled[{0, 0.5}]]], InsetBox[
+        StyleBox["\<\"Annual population estimates, 1980\[Dash]2026\"\>",
+         StripOnInput->False,
+         LineColor->RGBColor[0.3, 0.35, 0.39],
+         FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+         BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+         GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+         FontFamily->"Arial",
+         FontSize->12,
+         FontWeight->Plain,
+         FontSlant->Plain,
+         FontVariations->{"StrikeThrough"->False,
+         "Underline"->False},
+         FontColor->RGBColor[0.3, 0.35, 0.39]], {70, 421}, NCache[
+        ImageScaled[{0, Rational[1, 2]}], ImageScaled[{0, 0.5}]]], {InsetBox[
+         StyleBox["\<\"A\"\>",
+          StripOnInput->False,
+          LineColor->RGBColor[0.3, 0.35, 0.39],
+          FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+          BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+          GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+          FontFamily->"Arial",
+          FontSize->11,
+          FontWeight->Bold,
+          FontColor->RGBColor[0.3, 0.35, 0.39]], {70, 399}, NCache[
+         ImageScaled[{0, Rational[1, 2]}], ImageScaled[{0, 0.5}]]], InsetBox[
+         StyleBox["\<\"Wolves\"\>",
+          StripOnInput->False,
+          LineColor->RGBColor[0.1, 0.15, 0.19],
+          FrontFaceColor->RGBColor[0.1, 0.15, 0.19],
+          BackFaceColor->RGBColor[0.1, 0.15, 0.19],
+          GraphicsColor->RGBColor[0.1, 0.15, 0.19],
+          FontFamily->"Arial",
+          FontSize->14,
+          FontWeight->Bold,
+          FontColor->RGBColor[0.1, 0.15, 0.19]], {89, 399}, NCache[
+         ImageScaled[{0, Rational[1, 2]}], ImageScaled[{0, 0.5}]]], 
+        {RGBColor[0.88, 0.9, 0.92], AbsoluteThickness[
+         0.55], {LineBox[{{70, 262}, {553, 262}}], 
+          LineBox[NCache[{{70, Rational[1432, 5]}, {
+             553, Rational[1432, 5]}}, {{70, 286.4}, {553, 286.4}}]], 
+          LineBox[NCache[{{70, Rational[1554, 5]}, {
+             553, Rational[1554, 5]}}, {{70, 310.8}, {553, 310.8}}]], 
+          LineBox[NCache[{{70, Rational[1676, 5]}, {
+             553, Rational[1676, 5]}}, {{70, 335.2}, {553, 335.2}}]], 
+          LineBox[NCache[{{70, Rational[1798, 5]}, {
+             553, Rational[1798, 5]}}, {{70, 359.6}, {553, 359.6}}]], 
+          LineBox[{{70, 384}, {553, 384}}]}, {LineBox[{{70, 262}, {70, 384}}],
+           LineBox[{{175, 262}, {175, 384}}], 
+          LineBox[{{280, 262}, {280, 384}}], 
+          LineBox[{{385, 262}, {385, 384}}], 
+          LineBox[{{490, 262}, {490, 384}}], 
+          LineBox[{{553, 262}, {553, 384}}]}}, 
+        {RGBColor[0.63, 0.67, 0.71], AbsoluteThickness[0.8], 
+         LineBox[{{70, 384}, {70, 262}, {553, 262}}]}, {InsetBox[
+          StyleBox[
+           TagBox[
+            InterpretationBox[
+             StyleBox["\<\"0\"\>",
+              ShowStringCharacters->False],
+             0,
+             Editable->False],
+            NumberForm[#, DigitBlock -> 3]& ],
+           StripOnInput->False,
+           LineColor->RGBColor[0.3, 0.35, 0.39],
+           FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+           BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+           GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+           FontFamily->"Arial",
+           FontSize->10,
+           FontWeight->Plain,
+           FontSlant->Plain,
+           FontVariations->{"StrikeThrough"->False,
+           "Underline"->False},
+           FontColor->RGBColor[0.3, 0.35, 0.39]], {62, 262}, NCache[
+          ImageScaled[{1, Rational[1, 2]}], ImageScaled[{1, 0.5}]]], InsetBox[
+          StyleBox[
+           TagBox[
+            InterpretationBox[
+             StyleBox["\<\"10\"\>",
+              ShowStringCharacters->False],
+             10,
+             Editable->False],
+            NumberForm[#, DigitBlock -> 3]& ],
+           StripOnInput->False,
+           LineColor->RGBColor[0.3, 0.35, 0.39],
+           FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+           BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+           GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+           FontFamily->"Arial",
+           FontSize->10,
+           FontWeight->Plain,
+           FontSlant->Plain,
+           FontVariations->{"StrikeThrough"->False,
+           "Underline"->False},
+           FontColor->RGBColor[0.3, 0.35, 0.39]], 
+          NCache[{62, Rational[1432, 5]}, {62, 286.4}], NCache[
+          ImageScaled[{1, Rational[1, 2]}], ImageScaled[{1, 0.5}]]], InsetBox[
+          StyleBox[
+           TagBox[
+            InterpretationBox[
+             StyleBox["\<\"20\"\>",
+              ShowStringCharacters->False],
+             20,
+             Editable->False],
+            NumberForm[#, DigitBlock -> 3]& ],
+           StripOnInput->False,
+           LineColor->RGBColor[0.3, 0.35, 0.39],
+           FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+           BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+           GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+           FontFamily->"Arial",
+           FontSize->10,
+           FontWeight->Plain,
+           FontSlant->Plain,
+           FontVariations->{"StrikeThrough"->False,
+           "Underline"->False},
+           FontColor->RGBColor[0.3, 0.35, 0.39]], 
+          NCache[{62, Rational[1554, 5]}, {62, 310.8}], NCache[
+          ImageScaled[{1, Rational[1, 2]}], ImageScaled[{1, 0.5}]]], InsetBox[
+          StyleBox[
+           TagBox[
+            InterpretationBox[
+             StyleBox["\<\"30\"\>",
+              ShowStringCharacters->False],
+             30,
+             Editable->False],
+            NumberForm[#, DigitBlock -> 3]& ],
+           StripOnInput->False,
+           LineColor->RGBColor[0.3, 0.35, 0.39],
+           FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+           BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+           GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+           FontFamily->"Arial",
+           FontSize->10,
+           FontWeight->Plain,
+           FontSlant->Plain,
+           FontVariations->{"StrikeThrough"->False,
+           "Underline"->False},
+           FontColor->RGBColor[0.3, 0.35, 0.39]], 
+          NCache[{62, Rational[1676, 5]}, {62, 335.2}], NCache[
+          ImageScaled[{1, Rational[1, 2]}], ImageScaled[{1, 0.5}]]], InsetBox[
+          StyleBox[
+           TagBox[
+            InterpretationBox[
+             StyleBox["\<\"40\"\>",
+              ShowStringCharacters->False],
+             40,
+             Editable->False],
+            NumberForm[#, DigitBlock -> 3]& ],
+           StripOnInput->False,
+           LineColor->RGBColor[0.3, 0.35, 0.39],
+           FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+           BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+           GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+           FontFamily->"Arial",
+           FontSize->10,
+           FontWeight->Plain,
+           FontSlant->Plain,
+           FontVariations->{"StrikeThrough"->False,
+           "Underline"->False},
+           FontColor->RGBColor[0.3, 0.35, 0.39]], 
+          NCache[{62, Rational[1798, 5]}, {62, 359.6}], NCache[
+          ImageScaled[{1, Rational[1, 2]}], ImageScaled[{1, 0.5}]]], InsetBox[
+          StyleBox[
+           TagBox[
+            InterpretationBox[
+             StyleBox["\<\"50\"\>",
+              ShowStringCharacters->False],
+             50,
+             Editable->False],
+            NumberForm[#, DigitBlock -> 3]& ],
+           StripOnInput->False,
+           LineColor->RGBColor[0.3, 0.35, 0.39],
+           FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+           BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+           GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+           FontFamily->"Arial",
+           FontSize->10,
+           FontWeight->Plain,
+           FontSlant->Plain,
+           FontVariations->{"StrikeThrough"->False,
+           "Underline"->False},
+           FontColor->RGBColor[0.3, 0.35, 0.39]], {62, 384}, NCache[
+          ImageScaled[{1, Rational[1, 2]}], ImageScaled[{1, 0.5}]]]}, 
+        {RGBColor[0.12, 0.34, 0.48], AbsoluteThickness[
+         1.45], {LineBox[
+           NCache[{{70, 384}, {Rational[161, 2], Rational[1676, 5]}, {
+             91, Rational[7404, 25]}, {
+             Rational[203, 2], Rational[7953, 25]}, {
+             112, Rational[8014, 25]}, {
+             Rational[245, 2], Rational[7892, 25]}, {
+             133, Rational[1554, 5]}, {
+             Rational[287, 2], Rational[7526, 25]}, {
+             154, Rational[7282, 25]}, {
+             Rational[329, 2], Rational[7221, 25]}, {
+             175, Rational[1493, 5]}, {
+             Rational[371, 2], Rational[7282, 25]}, {
+             196, Rational[7282, 25]}, {
+             Rational[413, 2], Rational[7343, 25]}, {
+             217, Rational[1493, 5]}, {
+             Rational[455, 2], Rational[7526, 25]}, {
+             238, Rational[7892, 25]}, {
+             Rational[497, 2], Rational[8014, 25]}, {
+             259, Rational[7404, 25]}, {Rational[539, 2], 323}, {
+             280, Rational[8319, 25]}, {
+             Rational[581, 2], Rational[7709, 25]}, {
+             301, Rational[7587, 25]}, {
+             Rational[623, 2], Rational[7709, 25]}, {
+             322, Rational[8319, 25]}, {
+             Rational[665, 2], Rational[1676, 5]}, {343, Rational[1676, 5]}, {
+             Rational[707, 2], Rational[7831, 25]}, {
+             364, Rational[7953, 25]}, {
+             Rational[749, 2], Rational[8014, 25]}, {
+             385, Rational[7709, 25]}, {
+             Rational[791, 2], Rational[7526, 25]}, {
+             406, Rational[7099, 25]}, {
+             Rational[833, 2], Rational[7038, 25]}, {
+             427, Rational[7099, 25]}, {
+             Rational[875, 2], Rational[6733, 25]}, {
+             448, Rational[6672, 25]}, {
+             Rational[917, 2], Rational[6672, 25]}, {
+             469, Rational[6672, 25]}, {
+             Rational[959, 2], Rational[1493, 5]}, {
+             490, Rational[7404, 25]}}, {{70, 384}, {80.5, 335.2}, {
+             91, 296.16}, {101.5, 318.12}, {112, 320.56}, {122.5, 315.68}, {
+             133, 310.8}, {143.5, 301.04}, {154, 291.28}, {164.5, 288.84}, {
+             175, 298.6}, {185.5, 291.28}, {196, 291.28}, {206.5, 293.72}, {
+             217, 298.6}, {227.5, 301.04}, {238, 315.68}, {248.5, 320.56}, {
+             259, 296.16}, {269.5, 323}, {280, 332.76}, {290.5, 308.36}, {
+             301, 303.48}, {311.5, 308.36}, {322, 332.76}, {332.5, 335.2}, {
+             343, 335.2}, {353.5, 313.24}, {364, 318.12}, {374.5, 320.56}, {
+             385, 308.36}, {395.5, 301.04}, {406, 283.96}, {416.5, 281.52}, {
+             427, 283.96}, {437.5, 269.32}, {448, 266.88}, {458.5, 266.88}, {
+             469, 266.88}, {479.5, 298.6}, {490, 296.16}}]], 
+          LineBox[NCache[{{511, Rational[8258, 25]}, {
+             Rational[1043, 2], Rational[8441, 25]}, {
+             532, Rational[1676, 5]}}, {{511, 330.32}, {521.5, 337.64}, {
+             532, 335.2}}]]}, 
+         {AbsolutePointSize[3.4], 
+          PointBox[
+           NCache[{{70, 384}, {Rational[161, 2], Rational[1676, 5]}, {
+             91, Rational[7404, 25]}, {
+             Rational[203, 2], Rational[7953, 25]}, {
+             112, Rational[8014, 25]}, {
+             Rational[245, 2], Rational[7892, 25]}, {
+             133, Rational[1554, 5]}, {
+             Rational[287, 2], Rational[7526, 25]}, {
+             154, Rational[7282, 25]}, {
+             Rational[329, 2], Rational[7221, 25]}, {
+             175, Rational[1493, 5]}, {
+             Rational[371, 2], Rational[7282, 25]}, {
+             196, Rational[7282, 25]}, {
+             Rational[413, 2], Rational[7343, 25]}, {
+             217, Rational[1493, 5]}, {
+             Rational[455, 2], Rational[7526, 25]}, {
+             238, Rational[7892, 25]}, {
+             Rational[497, 2], Rational[8014, 25]}, {
+             259, Rational[7404, 25]}, {Rational[539, 2], 323}, {
+             280, Rational[8319, 25]}, {
+             Rational[581, 2], Rational[7709, 25]}, {
+             301, Rational[7587, 25]}, {
+             Rational[623, 2], Rational[7709, 25]}, {
+             322, Rational[8319, 25]}, {
+             Rational[665, 2], Rational[1676, 5]}, {343, Rational[1676, 5]}, {
+             Rational[707, 2], Rational[7831, 25]}, {
+             364, Rational[7953, 25]}, {
+             Rational[749, 2], Rational[8014, 25]}, {
+             385, Rational[7709, 25]}, {
+             Rational[791, 2], Rational[7526, 25]}, {406, Rational[7099, 25]},
+              {Rational[833, 2], Rational[7038, 25]}, {
+             427, Rational[7099, 25]}, {
+             Rational[875, 2], Rational[6733, 25]}, {
+             448, Rational[6672, 25]}, {
+             Rational[917, 2], Rational[6672, 25]}, {
+             469, Rational[6672, 25]}, {
+             Rational[959, 2], Rational[1493, 5]}, {
+             490, Rational[7404, 25]}, {511, Rational[8258, 25]}, {
+             Rational[1043, 2], Rational[8441, 25]}, {
+             532, Rational[1676, 5]}, {553, Rational[8807, 25]}}, {{70, 
+             384}, {80.5, 335.2}, {91, 296.16}, {101.5, 318.12}, {
+             112, 320.56}, {122.5, 315.68}, {133, 310.8}, {143.5, 301.04}, {
+             154, 291.28}, {164.5, 288.84}, {175, 298.6}, {185.5, 291.28}, {
+             196, 291.28}, {206.5, 293.72}, {217, 298.6}, {227.5, 301.04}, {
+             238, 315.68}, {248.5, 320.56}, {259, 296.16}, {269.5, 323}, {
+             280, 332.76}, {290.5, 308.36}, {301, 303.48}, {311.5, 308.36}, {
+             322, 332.76}, {332.5, 335.2}, {343, 335.2}, {353.5, 313.24}, {
+             364, 318.12}, {374.5, 320.56}, {385, 308.36}, {395.5, 301.04}, {
+             406, 283.96}, {416.5, 281.52}, {427, 283.96}, {437.5, 269.32}, {
+             448, 266.88}, {458.5, 266.88}, {469, 266.88}, {479.5, 298.6}, {
+             490, 296.16}, {511, 330.32}, {521.5, 337.64}, {532, 335.2}, {
+             553, 352.28}}]]}}}, {InsetBox[
+         StyleBox["\<\"B\"\>",
+          StripOnInput->False,
+          LineColor->RGBColor[0.3, 0.35, 0.39],
+          FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+          BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+          GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+          FontFamily->"Arial",
+          FontSize->11,
+          FontWeight->Bold,
+          FontColor->RGBColor[0.3, 0.35, 0.39]], {70, 223}, NCache[
+         ImageScaled[{0, Rational[1, 2]}], ImageScaled[{0, 0.5}]]], InsetBox[
+         StyleBox["\<\"Moose\"\>",
+          StripOnInput->False,
+          LineColor->RGBColor[0.1, 0.15, 0.19],
+          FrontFaceColor->RGBColor[0.1, 0.15, 0.19],
+          BackFaceColor->RGBColor[0.1, 0.15, 0.19],
+          GraphicsColor->RGBColor[0.1, 0.15, 0.19],
+          FontFamily->"Arial",
+          FontSize->14,
+          FontWeight->Bold,
+          FontColor->RGBColor[0.1, 0.15, 0.19]], {89, 223}, NCache[
+         ImageScaled[{0, Rational[1, 2]}], ImageScaled[{0, 0.5}]]], 
+        {RGBColor[0.88, 0.9, 0.92], AbsoluteThickness[
+         0.55], {LineBox[{{70, 86}, {553, 86}}], 
+          LineBox[NCache[{{70, Rational[552, 5]}, {553, Rational[552, 5]}}, {{
+             70, 110.4}, {553, 110.4}}]], 
+          LineBox[NCache[{{70, Rational[674, 5]}, {553, Rational[674, 5]}}, {{
+             70, 134.8}, {553, 134.8}}]], 
+          LineBox[NCache[{{70, Rational[796, 5]}, {553, Rational[796, 5]}}, {{
+             70, 159.2}, {553, 159.2}}]], 
+          LineBox[NCache[{{70, Rational[918, 5]}, {553, Rational[918, 5]}}, {{
+             70, 183.6}, {553, 183.6}}]], LineBox[{{70, 208}, {553, 208}}]}, {
+          LineBox[{{70, 86}, {70, 208}}], LineBox[{{175, 86}, {175, 208}}], 
+          LineBox[{{280, 86}, {280, 208}}], LineBox[{{385, 86}, {385, 208}}], 
+          LineBox[{{490, 86}, {490, 208}}], 
+          LineBox[{{553, 86}, {553, 208}}]}}, 
+        {RGBColor[0.63, 0.67, 0.71], AbsoluteThickness[0.8], 
+         LineBox[{{70, 208}, {70, 86}, {553, 86}}]}, {InsetBox[
+          StyleBox[
+           TagBox[
+            InterpretationBox[
+             StyleBox["\<\"0\"\>",
+              ShowStringCharacters->False],
+             0,
+             Editable->False],
+            NumberForm[#, DigitBlock -> 3]& ],
+           StripOnInput->False,
+           LineColor->RGBColor[0.3, 0.35, 0.39],
+           FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+           BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+           GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+           FontFamily->"Arial",
+           FontSize->10,
+           FontWeight->Plain,
+           FontSlant->Plain,
+           FontVariations->{"StrikeThrough"->False,
+           "Underline"->False},
+           FontColor->RGBColor[0.3, 0.35, 0.39]], {62, 86}, NCache[
+          ImageScaled[{1, Rational[1, 2]}], ImageScaled[{1, 0.5}]]], InsetBox[
+          StyleBox[
+           TagBox[
+            InterpretationBox[
+             StyleBox["\<\"500\"\>",
+              ShowStringCharacters->False],
+             500,
+             Editable->False],
+            NumberForm[#, DigitBlock -> 3]& ],
+           StripOnInput->False,
+           LineColor->RGBColor[0.3, 0.35, 0.39],
+           FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+           BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+           GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+           FontFamily->"Arial",
+           FontSize->10,
+           FontWeight->Plain,
+           FontSlant->Plain,
+           FontVariations->{"StrikeThrough"->False,
+           "Underline"->False},
+           FontColor->RGBColor[0.3, 0.35, 0.39]], 
+          NCache[{62, Rational[552, 5]}, {62, 110.4}], NCache[
+          ImageScaled[{1, Rational[1, 2]}], ImageScaled[{1, 0.5}]]], InsetBox[
+          StyleBox[
+           TagBox[
+            InterpretationBox[
+             StyleBox["\<\"1,000\"\>",
+              ShowStringCharacters->False],
+             1000,
+             Editable->False],
+            NumberForm[#, DigitBlock -> 3]& ],
+           StripOnInput->False,
+           LineColor->RGBColor[0.3, 0.35, 0.39],
+           FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+           BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+           GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+           FontFamily->"Arial",
+           FontSize->10,
+           FontWeight->Plain,
+           FontSlant->Plain,
+           FontVariations->{"StrikeThrough"->False,
+           "Underline"->False},
+           FontColor->RGBColor[0.3, 0.35, 0.39]], 
+          NCache[{62, Rational[674, 5]}, {62, 134.8}], NCache[
+          ImageScaled[{1, Rational[1, 2]}], ImageScaled[{1, 0.5}]]], InsetBox[
+          StyleBox[
+           TagBox[
+            InterpretationBox[
+             StyleBox["\<\"1,500\"\>",
+              ShowStringCharacters->False],
+             1500,
+             Editable->False],
+            NumberForm[#, DigitBlock -> 3]& ],
+           StripOnInput->False,
+           LineColor->RGBColor[0.3, 0.35, 0.39],
+           FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+           BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+           GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+           FontFamily->"Arial",
+           FontSize->10,
+           FontWeight->Plain,
+           FontSlant->Plain,
+           FontVariations->{"StrikeThrough"->False,
+           "Underline"->False},
+           FontColor->RGBColor[0.3, 0.35, 0.39]], 
+          NCache[{62, Rational[796, 5]}, {62, 159.2}], NCache[
+          ImageScaled[{1, Rational[1, 2]}], ImageScaled[{1, 0.5}]]], InsetBox[
+          StyleBox[
+           TagBox[
+            InterpretationBox[
+             StyleBox["\<\"2,000\"\>",
+              ShowStringCharacters->False],
+             2000,
+             Editable->False],
+            NumberForm[#, DigitBlock -> 3]& ],
+           StripOnInput->False,
+           LineColor->RGBColor[0.3, 0.35, 0.39],
+           FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+           BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+           GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+           FontFamily->"Arial",
+           FontSize->10,
+           FontWeight->Plain,
+           FontSlant->Plain,
+           FontVariations->{"StrikeThrough"->False,
+           "Underline"->False},
+           FontColor->RGBColor[0.3, 0.35, 0.39]], 
+          NCache[{62, Rational[918, 5]}, {62, 183.6}], NCache[
+          ImageScaled[{1, Rational[1, 2]}], ImageScaled[{1, 0.5}]]], InsetBox[
+          StyleBox[
+           TagBox[
+            InterpretationBox[
+             StyleBox["\<\"2,500\"\>",
+              ShowStringCharacters->False],
+             2500,
+             Editable->False],
+            NumberForm[#, DigitBlock -> 3]& ],
+           StripOnInput->False,
+           LineColor->RGBColor[0.3, 0.35, 0.39],
+           FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+           BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+           GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+           FontFamily->"Arial",
+           FontSize->10,
+           FontWeight->Plain,
+           FontSlant->Plain,
+           FontVariations->{"StrikeThrough"->False,
+           "Underline"->False},
+           FontColor->RGBColor[0.3, 0.35, 0.39]], {62, 208}, NCache[
+          ImageScaled[{1, Rational[1, 2]}], ImageScaled[{1, 0.5}]]]}, 
+        {RGBColor[0.59, 0.27, 0.15], AbsoluteThickness[
+         1.45], {LineBox[
+           NCache[{{70, Rational[74002, 625]}, {
+             Rational[161, 2], Rational[2943, 25]}, {
+             91, Rational[3004, 25]}, {
+             Rational[203, 2], Rational[3248, 25]}, {
+             112, Rational[156971, 1250]}, {
+             Rational[245, 2], Rational[86141, 625]}, {
+             133, Rational[6801, 50]}, {
+             Rational[287, 2], Rational[19168, 125]}, {
+             154, Rational[208333, 1250]}, {
+             Rational[329, 2], Rational[192717, 1250]}, {
+             175, Rational[90838, 625]}, {
+             Rational[371, 2], Rational[187593, 1250]}, {
+             196, Rational[4102, 25]}, {
+             Rational[413, 2], Rational[22218, 125]}, {
+             217, Rational[4346, 25]}, {
+             Rational[455, 2], Rational[5078, 25]}, {
+             238, Rational[3614, 25]}, {Rational[497, 2], Rational[552, 5]}, {
+             259, Rational[3004, 25]}, {Rational[539, 2], Rational[613, 5]}, {
+             280, Rational[3187, 25]}, {
+             Rational[581, 2], Rational[3248, 25]}, {301, Rational[674, 5]}, {
+             Rational[623, 2], Rational[3248, 25]}, {322, Rational[613, 5]}, {
+             Rational[665, 2], Rational[14044, 125]}, {
+             343, Rational[26197, 250]}, {
+             Rational[707, 2], Rational[2699, 25]}, {
+             364, Rational[2943, 25]}, {
+             Rational[749, 2], Rational[13983, 125]}, {
+             385, Rational[13861, 125]}, {
+             Rational[791, 2], Rational[27783, 250]}, {
+             406, Rational[613, 5]}, {Rational[833, 2], Rational[6679, 50]}, {
+             427, Rational[3431, 25]}, {Rational[875, 2], 147}, {
+             448, Rational[3736, 25]}, {
+             Rational[917, 2], Rational[4102, 25]}, {469, Rational[796, 5]}, {
+             Rational[959, 2], Rational[23316, 125]}, {
+             490, Rational[110968, 625]}}, {{70, 118.4032}, {80.5, 117.72}, {
+             91, 120.16}, {101.5, 129.92}, {112, 125.5768}, {122.5, 
+             137.8256}, {133, 136.02}, {143.5, 153.344}, {154, 166.6664}, {
+             164.5, 154.1736}, {175, 145.3408}, {185.5, 150.0744}, {
+             196, 164.08}, {206.5, 177.744}, {217, 173.84}, {227.5, 203.12}, {
+             238, 144.56}, {248.5, 110.4}, {259, 120.16}, {269.5, 122.6}, {
+             280, 127.48}, {290.5, 129.92}, {301, 134.8}, {311.5, 129.92}, {
+             322, 122.6}, {332.5, 112.352}, {343, 104.788}, {353.5, 107.96}, {
+             364, 117.72}, {374.5, 111.864}, {385, 110.888}, {395.5, 
+             111.132}, {406, 122.6}, {416.5, 133.58}, {427, 137.24}, {
+             437.5, 147}, {448, 149.44}, {458.5, 164.08}, {469, 159.2}, {
+             479.5, 186.528}, {490, 177.5488}}]], 
+          LineBox[NCache[{{511, Rational[94803, 625]}, {
+             Rational[1043, 2], Rational[166487, 1250]}, {
+             532, Rational[15874, 125]}}, {{511, 151.6848}, {521.5, 
+             133.1896}, {532, 126.992}}]]}, 
+         {AbsolutePointSize[3.4], 
+          PointBox[
+           NCache[{{70, Rational[74002, 625]}, {
+             Rational[161, 2], Rational[2943, 25]}, {
+             91, Rational[3004, 25]}, {
+             Rational[203, 2], Rational[3248, 25]}, {
+             112, Rational[156971, 1250]}, {
+             Rational[245, 2], Rational[86141, 625]}, {
+             133, Rational[6801, 50]}, {
+             Rational[287, 2], Rational[19168, 125]}, {
+             154, Rational[208333, 1250]}, {
+             Rational[329, 2], Rational[192717, 1250]}, {
+             175, Rational[90838, 625]}, {
+             Rational[371, 2], Rational[187593, 1250]}, {
+             196, Rational[4102, 25]}, {
+             Rational[413, 2], Rational[22218, 125]}, {
+             217, Rational[4346, 25]}, {
+             Rational[455, 2], Rational[5078, 25]}, {
+             238, Rational[3614, 25]}, {Rational[497, 2], Rational[552, 5]}, {
+             259, Rational[3004, 25]}, {Rational[539, 2], Rational[613, 5]}, {
+             280, Rational[3187, 25]}, {
+             Rational[581, 2], Rational[3248, 25]}, {301, Rational[674, 5]}, {
+             Rational[623, 2], Rational[3248, 25]}, {322, Rational[613, 5]}, {
+             Rational[665, 2], Rational[14044, 125]}, {
+             343, Rational[26197, 250]}, {
+             Rational[707, 2], Rational[2699, 25]}, {
+             364, Rational[2943, 25]}, {
+             Rational[749, 2], Rational[13983, 125]}, {
+             385, Rational[13861, 125]}, {
+             Rational[791, 2], Rational[27783, 250]}, {
+             406, Rational[613, 5]}, {Rational[833, 2], Rational[6679, 50]}, {
+             427, Rational[3431, 25]}, {Rational[875, 2], 147}, {
+             448, Rational[3736, 25]}, {
+             Rational[917, 2], Rational[4102, 25]}, {469, Rational[796, 5]}, {
+             Rational[959, 2], Rational[23316, 125]}, {
+             490, Rational[110968, 625]}, {511, Rational[94803, 625]}, {
+             Rational[1043, 2], Rational[166487, 1250]}, {
+             532, Rational[15874, 125]}, {553, Rational[69732, 625]}}, {{
+             70, 118.4032}, {80.5, 117.72}, {91, 120.16}, {101.5, 129.92}, {
+             112, 125.5768}, {122.5, 137.8256}, {133, 136.02}, {143.5, 
+             153.344}, {154, 166.6664}, {164.5, 154.1736}, {175, 145.3408}, {
+             185.5, 150.0744}, {196, 164.08}, {206.5, 177.744}, {
+             217, 173.84}, {227.5, 203.12}, {238, 144.56}, {248.5, 110.4}, {
+             259, 120.16}, {269.5, 122.6}, {280, 127.48}, {290.5, 129.92}, {
+             301, 134.8}, {311.5, 129.92}, {322, 122.6}, {332.5, 112.352}, {
+             343, 104.788}, {353.5, 107.96}, {364, 117.72}, {374.5, 
+             111.864}, {385, 110.888}, {395.5, 111.132}, {406, 122.6}, {416.5,
+              133.58}, {427, 137.24}, {437.5, 147}, {448, 149.44}, {458.5, 
+             164.08}, {469, 159.2}, {479.5, 186.528}, {490, 177.5488}, {
+             511, 151.6848}, {521.5, 133.1896}, {532, 126.992}, {
+             553, 111.5712}}]]}}}, InsetBox[
+        RotationBox[
+         StyleBox["\<\"Population (individuals)\"\>",
+          StripOnInput->False,
+          LineColor->RGBColor[0.1, 0.15, 0.19],
+          FrontFaceColor->RGBColor[0.1, 0.15, 0.19],
+          BackFaceColor->RGBColor[0.1, 0.15, 0.19],
+          GraphicsColor->RGBColor[0.1, 0.15, 0.19],
+          FontFamily->"Arial",
+          FontSize->11,
+          FontColor->RGBColor[0.1, 0.15, 0.19]],
+         BoxRotation->1.5707963267948966`], {15, 235}], {InsetBox[
+         StyleBox["1980",
+          StripOnInput->False,
+          LineColor->RGBColor[0.3, 0.35, 0.39],
+          FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+          BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+          GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+          FontFamily->"Arial",
+          FontSize->10,
+          FontWeight->Plain,
+          FontSlant->Plain,
+          FontVariations->{"StrikeThrough"->False,
+          "Underline"->False},
+          FontColor->RGBColor[0.3, 0.35, 0.39]], {70, 71}, NCache[
+         ImageScaled[{Rational[1, 2], Rational[1, 2]}], 
+          ImageScaled[{0.5, 0.5}]]], InsetBox[
+         StyleBox["1990",
+          StripOnInput->False,
+          LineColor->RGBColor[0.3, 0.35, 0.39],
+          FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+          BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+          GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+          FontFamily->"Arial",
+          FontSize->10,
+          FontWeight->Plain,
+          FontSlant->Plain,
+          FontVariations->{"StrikeThrough"->False,
+          "Underline"->False},
+          FontColor->RGBColor[0.3, 0.35, 0.39]], {175, 71}, NCache[
+         ImageScaled[{Rational[1, 2], Rational[1, 2]}], 
+          ImageScaled[{0.5, 0.5}]]], InsetBox[
+         StyleBox["2000",
+          StripOnInput->False,
+          LineColor->RGBColor[0.3, 0.35, 0.39],
+          FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+          BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+          GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+          FontFamily->"Arial",
+          FontSize->10,
+          FontWeight->Plain,
+          FontSlant->Plain,
+          FontVariations->{"StrikeThrough"->False,
+          "Underline"->False},
+          FontColor->RGBColor[0.3, 0.35, 0.39]], {280, 71}, NCache[
+         ImageScaled[{Rational[1, 2], Rational[1, 2]}], 
+          ImageScaled[{0.5, 0.5}]]], InsetBox[
+         StyleBox["2010",
+          StripOnInput->False,
+          LineColor->RGBColor[0.3, 0.35, 0.39],
+          FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+          BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+          GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+          FontFamily->"Arial",
+          FontSize->10,
+          FontWeight->Plain,
+          FontSlant->Plain,
+          FontVariations->{"StrikeThrough"->False,
+          "Underline"->False},
+          FontColor->RGBColor[0.3, 0.35, 0.39]], {385, 71}, NCache[
+         ImageScaled[{Rational[1, 2], Rational[1, 2]}], 
+          ImageScaled[{0.5, 0.5}]]], InsetBox[
+         StyleBox["2020",
+          StripOnInput->False,
+          LineColor->RGBColor[0.3, 0.35, 0.39],
+          FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+          BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+          GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+          FontFamily->"Arial",
+          FontSize->10,
+          FontWeight->Plain,
+          FontSlant->Plain,
+          FontVariations->{"StrikeThrough"->False,
+          "Underline"->False},
+          FontColor->RGBColor[0.3, 0.35, 0.39]], {490, 71}, NCache[
+         ImageScaled[{Rational[1, 2], Rational[1, 2]}], 
+          ImageScaled[{0.5, 0.5}]]], InsetBox[
+         StyleBox["2026",
+          StripOnInput->False,
+          LineColor->RGBColor[0.3, 0.35, 0.39],
+          FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+          BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+          GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+          FontFamily->"Arial",
+          FontSize->10,
+          FontWeight->Plain,
+          FontSlant->Plain,
+          FontVariations->{"StrikeThrough"->False,
+          "Underline"->False},
+          FontColor->RGBColor[0.3, 0.35, 0.39]], {553, 71}, NCache[
+         ImageScaled[{Rational[1, 2], Rational[1, 2]}], 
+          ImageScaled[{0.5, 0.5}]]]}, InsetBox[
+        StyleBox["\<\"Year\"\>",
+         StripOnInput->False,
+         LineColor->RGBColor[0.1, 0.15, 0.19],
+         FrontFaceColor->RGBColor[0.1, 0.15, 0.19],
+         BackFaceColor->RGBColor[0.1, 0.15, 0.19],
+         GraphicsColor->RGBColor[0.1, 0.15, 0.19],
+         FontFamily->"Arial",
+         FontSize->11,
+         FontWeight->Plain,
+         FontSlant->Plain,
+         FontVariations->{"StrikeThrough"->False,
+         "Underline"->False},
+         FontColor->RGBColor[0.1, 0.15, 0.19]], 
+        NCache[{Rational[623, 2], 53}, {311.5, 53}], NCache[
+        ImageScaled[{Rational[1, 2], Rational[1, 2]}], 
+         ImageScaled[{0.5, 0.5}]]], InsetBox[
+        StyleBox["\<\"Estimates are missing for 2021 and 2025. Both lines \
+break at these years.\"\>",
+         StripOnInput->False,
+         LineColor->RGBColor[0.3, 0.35, 0.39],
+         FrontFaceColor->RGBColor[0.3, 0.35, 0.39],
+         BackFaceColor->RGBColor[0.3, 0.35, 0.39],
+         GraphicsColor->RGBColor[0.3, 0.35, 0.39],
+         FontFamily->"Arial",
+         FontSize->10,
+         FontWeight->Plain,
+         FontSlant->Plain,
+         FontVariations->{"StrikeThrough"->False,
+         "Underline"->False},
+         FontColor->RGBColor[0.3, 0.35, 0.39]], {70, 14}, NCache[
+        ImageScaled[{0, Rational[1, 2]}], ImageScaled[{0, 0.5}]]]},
+      Background->GrayLevel[1],
+      ImagePadding->0,
+      ImageSize->{576, 464},
+      PlotRange->{{0, 576}, {0, 464}},
+      PlotRangePadding->None]},
+    {
+     StyleBox["\<\"Saved Figure_1_1.png\"\>",
+      StripOnInput->False,
+      FontSize->11]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{1}}}],
+  "Column"]], "Output",
+ CellChangeTimes->{4.005861176392929*^9, 4.005861302210455*^9, 
+  4.005861365961334*^9},
+ CellLabel->"Out[3]=",ExpressionUUID->"9c66eac8-3c04-a140-ab31-a01f697f2bf7"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1440, 741.75},
+WindowMargins->{{-6, Automatic}, {Automatic, -6}},
+WindowTitle->"Figure 1 - Wolf and moose populations",
+FrontEndVersion->"15.0 for Microsoft Windows (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"285a4e0c-d664-5140-8914-65348a500d1a"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[627, 23, 123, 0, 72, "Title",ExpressionUUID->"cf2f1a02-0857-434b-b1bc-b4e66eb5530d"],
+Cell[753, 25, 120, 3, 25, "Text",ExpressionUUID->"6e0cc6b9-b05d-e142-a579-82f17a8b59cc"],
+Cell[CellGroupData[{
+Cell[898, 32, 23556, 532, 1448, "Input",ExpressionUUID->"74e7c657-7fe0-ee4f-abb0-f06da3a064a8"],
+Cell[24457, 566, 513, 12, 19, "Message",ExpressionUUID->"922992df-911a-0d48-aa5a-a9567fc946cc"],
+Cell[24973, 580, 33763, 725, 379, "Output",ExpressionUUID->"9c66eac8-3c04-a140-ab31-a01f697f2bf7"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+
