@@ -1,6 +1,6 @@
 # Wolf and Moose on Isle Royale
 
-**Haoyang Li** · Student ID `02594840`
+**Haoyang Li**  Student ID `02594840`
 
 Modelling and Simulation coursework on how moose carrying capacity and the form of predation affect wolf and moose populations. The simulations compare linear and saturating predation.
 
